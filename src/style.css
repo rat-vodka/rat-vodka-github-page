@@ -1,0 +1,98 @@
+:root {
+  --paper: #f7f6f4;
+  --ink: #1a1e28;
+  --muted: #808690;
+  --orange: #ff6600;
+  --grid: rgba(58, 62, 72, 0.07);
+  --grid-strong: rgba(255, 102, 0, 0.45);
+  font-family: "Rajdhani", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+  color: var(--ink);
+  background-color: var(--paper);
+}
+
+html,
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 256px 256px, 256px 256px, 64px 64px, 64px 64px;
+  background-attachment: fixed;
+}
+
+#flecks {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+#bg {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+main {
+  position: fixed;
+  z-index: 3;
+  top: 12vh;
+  left: max(6vw, 1.75rem);
+  max-width: 18rem;
+  padding-left: 0.9rem;
+  border-left: 4px solid var(--orange);
+  text-align: left;
+  color: var(--ink);
+}
+
+h1 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: 0.85rem;
+  background: var(--orange);
+}
+
+p {
+  margin: 0;
+  font-family: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
