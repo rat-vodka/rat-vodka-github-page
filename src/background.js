@@ -101,7 +101,6 @@ export function startBackground() {
   const ringTexture = makeRingParticleTexture()
   ringTexture.anisotropy = renderer.capabilities.getMaxAnisotropy()
   const ringMaterial = new THREE.MeshBasicMaterial({
-    color: 0xffffff,
     map: ringTexture,
     side: THREE.DoubleSide,
     transparent: true,
@@ -188,7 +187,7 @@ export function startBackground() {
     renderer.setSize(innerWidth, innerHeight)
     placeHero()
 
-    fleckDpr = Math.min(window.devicePixelRatio || 1, 2)
+    fleckDpr = Math.min(window.devicePixelRatio, 2)
     fleckCanvas.width = Math.floor(innerWidth * fleckDpr)
     fleckCanvas.height = Math.floor(innerHeight * fleckDpr)
   }
@@ -242,7 +241,6 @@ export function startBackground() {
     shell.rotation.y = t * 0.16
     for (const band of ringBands) {
       band.group.rotation.z = 0.35
-      // Keep the disk at least ~30° off edge-on so the bands stay an ellipse.
       band.group.rotation.x = 0.92 + Math.sin(t * band.speed + band.phase) * 0.1
       band.mesh.rotation.z = t * band.spin
     }
